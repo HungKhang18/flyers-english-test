@@ -1,0 +1,5 @@
+{
+  "name": "Flyers English Test",
+  "description": "A web interface for students to take English proficiency tests, view their results, and track their progress, inspired by the Flyers Kids Exam platform.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,191 @@
+<!-- Modal Overlay -->
+<div class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fadeIn">
+  
+  <!-- Modal Content -->
+  <div class="bg-gradient-to-br from-sky-100 to-blue-200 w-full max-w-5xl h-[90vh] rounded-3xl shadow-2xl flex flex-col p-6 animate-scaleIn">
+      
+      <!-- Header -->
+      <header class="flex-shrink-0 flex justify-between items-start mb-4">
+        <div class="flex items-center gap-4">
+            <div class="bg-white/80 h-14 w-14 rounded-2xl flex items-center justify-center text-pink-400 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" width="2.5em" height="2.5em" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zm0 10h8v8H3zM13 3h8v8h-8zm0 10h8v8h-8z"></path></svg>
+            </div>
+            <div>
+                <h1 class="text-3xl font-black text-slate-700">TRANG QUẢN TRỊ</h1>
+                <p class="text-slate-500 font-semibold">Xin chào thầy cô/quản trị viên!</p>
+            </div>
+        </div>
+        <button (click)="close.emit()" class="bg-white/70 h-10 w-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-white hover:text-red-500 transition-colors shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41z"></path></svg>
+        </button>
+      </header>
+
+      <!-- Tabs -->
+      <div class="flex-shrink-0 flex items-center gap-2 mb-4 p-1.5 bg-sky-200/50 rounded-xl">
+        <button 
+            (click)="setActiveTab('tests')"
+            class="flex-1 py-2 px-4 rounded-lg font-bold transition-colors flex items-center justify-center gap-2"
+            [class]="activeTab() === 'tests' ? 'bg-sky-500 text-white shadow-md' : 'text-slate-500 hover:bg-white/50'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.42v1.16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5.42a2 2 0 0 1 2-2h11.16a2 2 0 0 1 1.42.59l2.83 2.83a2 2 0 0 1 .59 1.42V15.42zM19 8.83L16.17 6H5v11h14V8.83zM7 11h8v2H7v-2zm0-4h4v2H7V7z"></path></svg>
+            Quản lý Bài thi
+        </button>
+        <button 
+            (click)="setActiveTab('users')"
+            class="flex-1 py-2 px-4 rounded-lg font-bold transition-colors flex items-center justify-center gap-2"
+            [class]="activeTab() === 'users' ? 'bg-sky-500 text-white shadow-md' : 'text-slate-500 hover:bg-white/50'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05c1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"></path></svg>
+            Quản lý Người dùng
+        </button>
+      </div>
+
+      <!-- Content Area -->
+      <div class="flex-grow bg-white/70 rounded-2xl p-4 overflow-y-auto">
+        @if (activeTab() === 'tests') {
+            <!-- Test Management View -->
+            <div class="flex flex-col h-full">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                    <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl">
+                        <p class="text-sm font-bold text-blue-500">TỔNG BÀI THI</p>
+                        <p class="text-4xl font-black text-blue-800">{{ totalTests() }}</p>
+                    </div>
+                    <div class="bg-pink-50 border border-pink-200 p-4 rounded-xl">
+                        <p class="text-sm font-bold text-pink-500">ĐANG MỞ</p>
+                        <p class="text-4xl font-black text-pink-800">{{ openTests() }}</p>
+                    </div>
+                    <div class="bg-slate-100 border border-slate-200 p-4 rounded-xl">
+                        <p class="text-sm font-bold text-slate-500">ĐANG KHOÁ</p>
+                        <p class="text-4xl font-black text-slate-800">{{ lockedTests() }}</p>
+                    </div>
+                    <div class="bg-orange-50 border border-orange-200 p-4 rounded-xl">
+                        <p class="text-sm font-bold text-orange-500">HOÀN THÀNH</p>
+                        <p class="text-4xl font-black text-orange-800">{{ completedTests() }}</p>
+                    </div>
+                </div>
+
+                <!-- Test List Table -->
+                <div class="flex-grow overflow-auto">
+                    <div class="min-w-full">
+                        <!-- Header -->
+                        <div class="grid grid-cols-12 gap-4 p-3 text-sm font-bold text-sky-700 uppercase">
+                            <div class="col-span-1">ID</div>
+                            <div class="col-span-6">Tên Bài Thi</div>
+                            <div class="col-span-3 text-center">Trạng thái</div>
+                            <div class="col-span-2 text-center">Thao tác</div>
+                        </div>
+                        <!-- Body -->
+                        <div class="space-y-2">
+                             @for (test of tests(); track test.id) {
+                                <div class="grid grid-cols-12 gap-4 items-center bg-white rounded-xl p-3 shadow-sm">
+                                    <div class="col-span-1 text-slate-500 font-bold">#{{ test.id }}</div>
+                                    <div class="col-span-6 font-bold text-slate-800">{{ test.title }}</div>
+                                    <div class="col-span-3 flex justify-center">
+                                        @let status = getTestStatusInfo(test.status);
+                                        <button class="w-full max-w-xs text-sm font-bold px-3 py-1.5 rounded-lg flex items-center justify-between" [class]="status.color">
+                                            <span>{{ status.icon }} {{ status.text }}</span>
+                                            <span>▼</span>
+                                        </button>
+                                    </div>
+                                    <div class="col-span-2 flex justify-center gap-2 text-slate-500">
+                                       <button class="hover:text-sky-600">✏️</button>
+                                       <button class="hover:text-red-600">🗑️</button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        } @else {
+            <!-- User Management View -->
+            <div class="flex flex-col h-full">
+                <!-- Search and Filter bar -->
+                 <div class="flex-shrink-0 flex items-center justify-between gap-4 mb-4">
+                    <div class="relative flex-grow">
+                        <input 
+                            type="text" 
+                            placeholder="Tìm kiếm theo tên hoặc email..." 
+                            [value]="searchTerm()"
+                            (input)="handleSearch($event)"
+                            class="w-full pl-10 pr-4 py-2.5 bg-white border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-400 focus:border-sky-400 outline-none transition-colors">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5A6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5S14 7.01 14 9.5S11.99 14 9.5 14z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <button (click)="isRoleFilterOpen.set(!isRoleFilterOpen())" class="flex items-center gap-2 px-4 py-2.5 bg-white border-2 border-slate-200 rounded-lg font-bold text-slate-600 hover:border-sky-400 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"></path></svg>
+                            Lọc vai trò: 
+                            <span class="text-sky-600">{{ getRoleDisplay(roleFilter()).text }}</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5l5-5z"></path></svg>
+                        </button>
+                        @if (isRoleFilterOpen()) {
+                            <div class="absolute right-0 top-full mt-2 w-56 bg-white rounded-lg shadow-xl border z-10 animate-scaleIn origin-top-right">
+                                @for (role of ['all', 'student', 'teacher', 'admin']; track role) {
+                                    @let roleInfo = getRoleDisplay(role);
+                                    <button (click)="selectRoleFilter(role)" class="w-full text-left px-4 py-2.5 font-semibold text-slate-700 hover:bg-sky-50 flex items-center gap-3 transition-colors">
+                                       {{ roleInfo.icon }} {{ roleInfo.text }}
+                                    </button>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- User List Table -->
+                <div class="flex-grow overflow-auto">
+                    <div class="min-w-full">
+                        <!-- Header -->
+                        <div class="grid grid-cols-12 gap-4 p-3 text-sm font-bold text-sky-700 uppercase">
+                            <div class="col-span-4">Thông tin</div>
+                            <div class="col-span-2">Vai trò</div>
+                            <div class="col-span-3">Email</div>
+                            <div class="col-span-3"></div>
+                        </div>
+                         <!-- Body -->
+                        <div class="space-y-1">
+                             @for (user of filteredUsers(); track user.id) {
+                                @let roleInfo = getRoleInfo(user.role);
+                                <div class="grid grid-cols-12 gap-4 items-center bg-white hover:bg-sky-50/50 rounded-xl p-3 transition-colors border-b">
+                                    <div class="col-span-4 font-bold text-slate-800 flex items-center gap-3">
+                                        <img [src]="user.avatar" alt="user avatar" class="w-10 h-10 rounded-full object-cover">
+                                        <div>
+                                            <p>{{ user.name }}</p>
+                                            <p class="text-xs font-mono text-slate-400">{{ user.userId }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-span-2">
+                                        <span class="text-xs font-bold px-3 py-1 rounded-full" [class]="roleInfo.color">{{ roleInfo.text }}</span>
+                                    </div>
+                                    <div class="col-span-3 text-slate-600 font-semibold">
+                                        {{ user.email }}
+                                    </div>
+                                    <div class="col-span-3 flex justify-end">
+                                        @if (user.role === 'student') {
+                                            <button class="bg-yellow-400 text-yellow-800 text-sm font-bold px-4 py-2 rounded-lg shadow-md hover:bg-yellow-500 transition-all flex items-center gap-1.5">
+                                               <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5s5 2.24 5 5s-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3s3-1.34 3-3s-1.34-3-3-3z"></path></svg>
+                                               Xem điểm
+                                            </button>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+      </div>
+
+       <!-- Footer Action Button -->
+      <div class="flex-shrink-0 pt-4 flex justify-center">
+          @if (activeTab() === 'tests') {
+            <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-extrabold px-8 py-3 rounded-2xl shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg>
+              THÊM BÀI THI
+            </button>
+          }
+      </div>
+
+  </div>
+</div>

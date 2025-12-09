@@ -1,0 +1,190 @@
+@switch (currentView()) {
+  @case ('list') {
+    <div class="min-h-screen w-full bg-gradient-to-br from-cyan-200 via-sky-300 to-blue-400 p-6 relative overflow-hidden">
+  
+      <!-- Animated Clouds Background -->
+      <div class="absolute inset-0 overflow-hidden z-0">
+        <!-- Cloud 1 -->
+        <div class="absolute top-1/4 -left-32 animate-cloud-1 text-white opacity-80">
+          <svg class="w-64 h-auto" viewBox="0 0 512 512" fill="currentColor">
+            <path d="M415.3,161.3c-2.3-52.9-46.9-95.2-99.8-95.2c-38.3,0-71.2,21.5-88.8,52.2c-5.1-0.9-10.3-1.4-15.7-1.4 c-46.8,0-85.7,35.4-91.4,80.4C59.9,207.2,32,242.8,32,284.9c0,50.7,41.1,91.8,91.8,91.8h255.4c44.2,0,80.1-35.9,80.1-80.1 C459.3,211.3,441.8,179.8,415.3,161.3z"/>
+          </svg>
+        </div>
+        <!-- Cloud 2 -->
+        <div class="absolute top-10 -left-48 animate-cloud-2 text-white opacity-60">
+          <svg class="w-80 h-auto" viewBox="0 0 512 512" fill="currentColor">
+            <path d="M415.3,161.3c-2.3-52.9-46.9-95.2-99.8-95.2c-38.3,0-71.2,21.5-88.8,52.2c-5.1-0.9-10.3-1.4-15.7-1.4 c-46.8,0-85.7,35.4-91.4,80.4C59.9,207.2,32,242.8,32,284.9c0,50.7,41.1,91.8,91.8,91.8h255.4c44.2,0,80.1-35.9,80.1-80.1 C459.3,211.3,441.8,179.8,415.3,161.3z"/>
+          </svg>
+        </div>
+        <!-- Cloud 3 -->
+        <div class="absolute bottom-1/4 -left-36 animate-cloud-3 text-white opacity-90">
+          <svg class="w-72 h-auto" viewBox="0 0 512 512" fill="currentColor">
+            <path d="M415.3,161.3c-2.3-52.9-46.9-95.2-99.8-95.2c-38.3,0-71.2,21.5-88.8,52.2c-5.1-0.9-10.3-1.4-15.7-1.4 c-46.8,0-85.7,35.4-91.4,80.4C59.9,207.2,32,242.8,32,284.9c0,50.7,41.1,91.8,91.8,91.8h255.4c44.2,0,80.1-35.9,80.1-80.1 C459.3,211.3,441.8,179.8,415.3,161.3z"/>
+          </svg>
+        </div>
+        <!-- Cloud 4 -->
+        <div class="absolute top-1/2 -left-56 animate-cloud-4 text-white opacity-50">
+          <svg class="w-96 h-auto" viewBox="0 0 512 512" fill="currentColor">
+            <path d="M415.3,161.3c-2.3-52.9-46.9-95.2-99.8-95.2c-38.3,0-71.2,21.5-88.8,52.2c-5.1-0.9-10.3-1.4-15.7-1.4 c-46.8,0-85.7,35.4-91.4,80.4C59.9,207.2,32,242.8,32,284.9c0,50.7,41.1,91.8,91.8,91.8h255.4c44.2,0,80.1-35.9,80.1-80.1 C459.3,211.3,441.8,179.8,415.3,161.3z"/>
+          </svg>
+        </div>
+      </div>
+    
+      <header class="relative z-10">
+        <!-- Top Bar -->
+        <div class="flex justify-between items-center">
+          <!-- Student Info -->
+          <div class="bg-white/80 rounded-full py-1 px-3 flex items-center shadow-md">
+            <img src="https://i.pravatar.cc/150?u=bebi" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-yellow-400">
+            <div class="ml-3 mr-2">
+              <p class="text-xs text-gray-500">Học viên</p>
+              <p class="font-bold text-blue-800">Bé Bi</p>
+            </div>
+          </div>
+          <!-- Admin & Logout -->
+          <div class="flex items-center gap-4">
+            <button (click)="openAdminModal()" class="bg-white/80 backdrop-blur-sm shadow-md rounded-full py-2 px-5 flex items-center gap-2 text-sky-800 font-bold hover:bg-white transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61-.25-1.17-.59-1.69-.98l-2.49-1c-.23-.09-.49 0-.61-.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19-.15-.24-.42-.12-.64l2 3.46c.12-.22.39.3.61-.22l2.49-1c.52.4 1.08.73 1.69-.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59-1.69-.98l2.49 1c.23-.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5s-1.57 3.5-3.5 3.5z"></path></svg>
+              <span>Quản trị</span>
+            </button>
+            <button class="bg-red-500 shadow-md shadow-red-500/50 rounded-full p-3 text-white hover:bg-red-600 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" fill="currentColor"><path d="M16 17v-3H9v-4h7V7l5 5-5 5M14 2a2 2 0 0 1 2 2v2h-2V4H5v16h9v-2h2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9z"></path></svg>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Logo Section -->
+        <div class="flex justify-center items-center py-8">
+          <div class="relative group cursor-pointer">
+              <div class="absolute -left-12 -top-4 text-6xl animate-bounce delay-700">☁️</div>
+              <div class="absolute -right-12 top-4 text-5xl animate-bounce delay-100">⭐</div>
+              <div class="relative transform transition-transform group-hover:scale-110 duration-300">
+                  <h1 class="text-8xl font-black text-white tracking-widest drop-shadow-[0_4px_0_rgba(0,0,0,0.2)]" style="text-shadow: rgb(14, 165, 233) 2px 2px 0px, rgb(14, 165, 233) -1px -1px 0px, rgb(14, 165, 233) 1px -1px 0px, rgb(14, 165, 233) -1px 1px 0px, rgb(14, 165, 233) 1px 1px 0px;">FLYERS</h1>
+                  <div class="absolute -bottom-2 right-0 bg-yellow-400 text-yellow-800 text-xs font-black px-2 py-0.5 rounded-md transform rotate-[-6deg] shadow-sm border border-yellow-500">KIDS EXAM</div>
+              </div>
+          </div>
+        </div>
+      </header>
+    
+      <main class="relative z-10 px-4">
+        <!-- Overview Section -->
+        <section class="relative z-10 mb-10 max-w-4xl mx-auto">
+          <h2 class="text-3xl font-black text-white text-center mb-4" style="text-shadow: 2px 2px 0 #0ea5e9;">Tổng Quan</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <!-- Total Tests Card -->
+            <div 
+              (click)="setFilter('all')"
+              class="bg-white/80 backdrop-blur-sm p-5 rounded-2xl shadow-lg flex items-center gap-4 border-t-4 border-sky-400 hover:shadow-xl transition-all cursor-pointer"
+              [class]="{'ring-4 ring-offset-2 ring-sky-400/80': filterStatus() === 'all'}">
+              <div class="bg-sky-400 p-3 rounded-xl text-white shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" width="2.5em" height="2.5em" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.42v1.16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5.42a2 2 0 0 1 2-2h11.16a2 2 0 0 1 1.42.59l2.83 2.83a2 2 0 0 1 .59 1.42V15.42zM19 8.83L16.17 6H5v11h14V8.83zM7 11h8v2H7v-2zm0-4h4v2H7V7z"></path><path d="M19 2H9.83a2 2 0 0 0-1.42.59L5.59 5.41a2 2 0 0 0-.59 1.42V9h2V7.83L9.17 5H19v13h-2v2h2a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"></path></svg>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-sky-800">{{ totalTests() }}</p>
+                <p class="text-sm font-bold text-slate-500">Tổng số bài thi</p>
+              </div>
+            </div>
+            <!-- Completed Tests Card -->
+            <div 
+              (click)="setFilter('completed')"
+              class="bg-white/80 backdrop-blur-sm p-5 rounded-2xl shadow-lg flex items-center gap-4 border-t-4 border-emerald-400 hover:shadow-xl transition-all cursor-pointer"
+              [class]="{'ring-4 ring-offset-2 ring-emerald-400/80': filterStatus() === 'completed'}">
+              <div class="bg-emerald-400 p-3 rounded-xl text-white shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" width="2.5em" height="2.5em" viewBox="0 0 24 24" fill="currentColor"><path d="M13 13h-2v6h2v-6zM13 3h-2v6h2V3zM4 17h16v2H4v-2zM20 9V7h-4V4h-2v3h-4V4H8v3H4v2h4v2H4v2h4v-2h2v2h2v-2h4v2h4v-2h-4V9h4z"></path></svg>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-emerald-800">{{ completedTests() }}</p>
+                <p class="text-sm font-bold text-slate-500">Bài đã hoàn thành</p>
+              </div>
+            </div>
+             <!-- Incomplete Tests Card -->
+            <div 
+              (click)="setFilter('incomplete')"
+              class="bg-white/80 backdrop-blur-sm p-5 rounded-2xl shadow-lg flex items-center gap-4 border-t-4 border-amber-400 hover:shadow-xl transition-all cursor-pointer"
+              [class]="{'ring-4 ring-offset-2 ring-amber-400/80': filterStatus() === 'incomplete'}">
+              <div class="bg-amber-400 p-3 rounded-xl text-white shadow-md">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="2.5em" height="2.5em" viewBox="0 0 24 24" fill="currentColor"><path d="M19.045 7.401c.378-.378.586-.88.586-1.414s-.208-1.036-.586-1.414l-1.586-1.586c-.378-.378-.88-.586-1.414-.586s-1.036.208-1.414.586L3 12.586V17h4.414l11.631-11.631zm-1.414-1.414l1.586 1.586L17.586 9H15V6.414l2.031-2.031zM5 15.586V13h2.586l9-9L19 6.414l-9 9H7.414V11H5v4.586z"></path></svg>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-amber-800">{{ incompleteTests() }}</p>
+                <p class="text-sm font-bold text-slate-500">Bài chưa hoàn thành</p>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+        <!-- Test List Section -->
+        <section class="max-w-5xl mx-auto">
+           <h2 class="text-3xl font-black text-white text-center mb-6" style="text-shadow: 2px 2px 0 #0ea5e9;">Danh sách bài thi</h2>
+           @if (filteredTests().length > 0) {
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                @for (test of filteredTests(); track test.id) {
+                  <app-test-card 
+                    [test]="test"
+                    (start)="handleStartOrContinue($event)"
+                    (continue)="handleStartOrContinue($event)"
+                    (viewResults)="handleViewResults($event)"
+                  ></app-test-card>
+                }
+              </div>
+           } @else {
+              <div class="bg-white/80 backdrop-blur-sm text-center p-10 rounded-2xl shadow-lg">
+                <p class="text-slate-600 font-bold">Không có bài thi nào phù hợp.</p>
+              </div>
+           }
+        </section>
+      </main>
+
+      @if (showAdminModal()) {
+        <app-admin-view 
+          [tests]="tests()"
+          [users]="users()"
+          (close)="showAdminModal.set(false)"
+        />
+      }
+    
+    </div>
+  }
+  @case ('exam') {
+    @if(selectedTest(); as test) {
+      <app-exam-view [test]="test" (exit)="goToList()" />
+    }
+  }
+  @case ('results') {
+    <div class="min-h-screen w-full bg-gradient-to-br from-cyan-200 via-sky-300 to-blue-400 p-6 relative overflow-hidden">
+  
+      <!-- Animated Clouds Background -->
+      <div class="absolute inset-0 overflow-hidden z-0">
+        <!-- Cloud 1 -->
+        <div class="absolute top-1/4 -left-32 animate-cloud-1 text-white opacity-80">
+          <svg class="w-64 h-auto" viewBox="0 0 512 512" fill="currentColor">
+            <path d="M415.3,161.3c-2.3-52.9-46.9-95.2-99.8-95.2c-38.3,0-71.2,21.5-88.8,52.2c-5.1-0.9-10.3-1.4-15.7-1.4 c-46.8,0-85.7,35.4-91.4,80.4C59.9,207.2,32,242.8,32,284.9c0,50.7,41.1,91.8,91.8,91.8h255.4c44.2,0,80.1-35.9,80.1-80.1 C459.3,211.3,441.8,179.8,415.3,161.3z"/>
+          </svg>
+        </div>
+        <!-- Cloud 2 -->
+        <div class="absolute top-10 -left-48 animate-cloud-2 text-white opacity-60">
+          <svg class="w-80 h-auto" viewBox="0 0 512 512" fill="currentColor">
+            <path d="M415.3,161.3c-2.3-52.9-46.9-95.2-99.8-95.2c-38.3,0-71.2,21.5-88.8,52.2c-5.1-0.9-10.3-1.4-15.7-1.4 c-46.8,0-85.7,35.4-91.4,80.4C59.9,207.2,32,242.8,32,284.9c0,50.7,41.1,91.8,91.8,91.8h255.4c44.2,0,80.1-35.9,80.1-80.1 C459.3,211.3,441.8,179.8,415.3,161.3z"/>
+          </svg>
+        </div>
+        <!-- Cloud 3 -->
+        <div class="absolute bottom-1/4 -left-36 animate-cloud-3 text-white opacity-90">
+          <svg class="w-72 h-auto" viewBox="0 0 512 512" fill="currentColor">
+            <path d="M415.3,161.3c-2.3-52.9-46.9-95.2-99.8-95.2c-38.3,0-71.2,21.5-88.8,52.2c-5.1-0.9-10.3-1.4-15.7-1.4 c-46.8,0-85.7,35.4-91.4,80.4C59.9,207.2,32,242.8,32,284.9c0,50.7,41.1,91.8,91.8,91.8h255.4c44.2,0,80.1-35.9,80.1-80.1 C459.3,211.3,441.8,179.8,415.3,161.3z"/>
+          </svg>
+        </div>
+        <!-- Cloud 4 -->
+        <div class="absolute top-1/2 -left-56 animate-cloud-4 text-white opacity-50">
+          <svg class="w-96 h-auto" viewBox="0 0 512 512" fill="currentColor">
+            <path d="M415.3,161.3c-2.3-52.9-46.9-95.2-99.8-95.2c-38.3,0-71.2,21.5-88.8,52.2c-5.1-0.9-10.3-1.4-15.7-1.4 c-46.8,0-85.7,35.4-91.4,80.4C59.9,207.2,32,242.8,32,284.9c0,50.7,41.1,91.8,91.8,91.8h255.4c44.2,0,80.1-35.9,80.1-80.1 C459.3,211.3,441.8,179.8,415.3,161.3z"/>
+          </svg>
+        </div>
+      </div>
+       <main class="relative z-10 p-4">
+         @if(selectedTest(); as test) {
+          <app-results-view [test]="test" (back)="goToList()" (retake)="handleRetakeTest()" />
+        }
+       </main>
+    </div>
+  }
+}

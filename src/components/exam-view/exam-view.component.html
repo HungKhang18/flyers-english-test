@@ -1,0 +1,102 @@
+@let testData = test();
+
+<div class="min-h-screen w-full bg-gradient-to-b from-[#82C8F5] to-[#BDE3F9] p-4 sm:p-5 md:p-6 flex items-center justify-center font-sans">
+  <!-- Main Test Frame -->
+  <div class="w-full h-[calc(100vh-3rem)] max-w-[1600px] bg-gradient-to-b from-[#2E73B8] to-[#1A4F8A] rounded-3xl p-2.5 shadow-2xl relative">
+    <div class="w-full h-full bg-white rounded-2xl flex flex-col">
+      <!-- Header -->
+      <header class="flex-shrink-0 w-full p-3">
+        <div class="flex items-center justify-between gap-3">
+          <!-- Left Side: Exit & Title -->
+          <div class="flex items-center gap-3">
+            <button (click)="exit.emit()" class="relative w-28 h-12 flex items-center justify-center group">
+                <div class="absolute inset-0 bg-[#F57C7C] rounded-lg -skew-x-12 shadow-md group-hover:bg-red-500 transition-colors"></div>
+                <div class="absolute inset-1 bg-[#FF9A9A] rounded-lg -skew-x-12 group-hover:bg-red-400 transition-colors"></div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 24 24" fill="currentColor" class="relative text-white drop-shadow-sm"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41z"></path></svg>
+            </button>
+            <div class="bg-white rounded-lg px-4 py-1.5 border-2 border-slate-200">
+              <p class="font-extrabold text-lg text-sky-700">FLYERS</p>
+              <p class="text-xs text-slate-500 font-bold whitespace-nowrap">{{ testData.title }}</p>
+            </div>
+          </div>
+
+          <!-- Middle: Progress Bar -->
+          <div class="flex-grow flex items-center justify-center px-4">
+            <div class="w-full max-w-lg bg-sky-200 rounded-full h-5 relative shadow-inner">
+              <div class="bg-orange-400 h-full rounded-full" style="width: 75%"></div>
+              <div class="absolute top-1/2 -translate-y-1/2 flex items-center justify-center" style="left: 75%">
+                 <img src="https://assets.website-files.com/617264802534438ab83526c2/6172648025344304b83527a1_6171a4f07a557b79781878b2_hero-astro.png" alt="Progress" class="h-10 w-auto -translate-x-1/2">
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side: Controls & Timer -->
+          <div class="flex items-start gap-3">
+             <div class="flex items-center gap-2 mt-2">
+                <button class="bg-white rounded-md p-1.5 text-slate-500 hover:bg-slate-100 border-2 border-slate-200"><svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"></path></svg></button>
+             </div>
+             <div class="bg-[#3F87D3] rounded-2xl p-3 text-white flex items-center gap-4 shadow-lg">
+                <div class="text-right">
+                    <p class="text-xs font-bold opacity-80">Thời gian còn lại</p>
+                    <p class="text-3xl font-extrabold tracking-wider">26:36</p>
+                    <p class="text-[10px] font-bold bg-black/20 rounded-full px-2 py-0.5 inline-block">Đã hoàn thành 0/45 câu</p>
+                </div>
+                <div class="w-12 h-12 bg-orange-400 rounded-full flex items-center justify-center text-3xl font-black shadow-inner">L</div>
+             </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-grow w-full flex flex-col p-3 pt-0 overflow-hidden">
+        <div class="w-full h-full bg-slate-50 rounded-xl border-2 border-slate-200 flex flex-col overflow-hidden">
+            <!-- Instruction Area -->
+            <div class="bg-stone-50 p-3 text-center border-b-2 border-slate-200">
+                <p class="font-bold tracking-wider text-slate-700">LISTEN. DRAG THE NAME AND DROP ONTO THE CORRECT PERSON IN THE PICTURE. THERE IS ONE EXAMPLE:</p>
+            </div>
+            
+            <!-- Draggable Names -->
+            <div class="flex items-center justify-center gap-4 py-3">
+                @for (name of ['May', 'Ann', 'Tom', 'Sam', 'Kim']; track name) {
+                <div class="bg-white border-2 border-dashed border-red-300 rounded-full px-8 py-1.5 font-bold cursor-grab text-slate-800 shadow-sm">{{ name }}</div>
+                }
+            </div>
+
+            <!-- Image Area -->
+            <div class="px-4 pb-4 flex-grow flex justify-center items-center overflow-auto">
+                <div class="bg-white rounded-2xl p-2 flex justify-center items-center relative">
+                    <img src="https://i.imgur.com/kH09p5U.jpeg" alt="Beach postcard" class="rounded-xl shadow-md max-w-full max-h-full">
+                    <!-- Example Drop Zone -->
+                    <div class="absolute" style="top: 25%; left: 45%;"><div class="w-24 h-12 border-2 border-dashed border-red-400 rounded-md bg-black/10"></div></div>
+                    <div class="absolute" style="top: 55%; left: 10%;"><div class="w-24 h-12 border-2 border-dashed border-red-400 rounded-md bg-black/10"></div></div>
+                    <div class="absolute" style="top: 75%; left: 35%;"><div class="w-24 h-12 border-2 border-dashed border-red-400 rounded-md bg-black/10"></div></div>
+                    <div class="absolute" style="top: 60%; left: 65%;"><div class="w-24 h-12 border-2 border-dashed border-red-400 rounded-md bg-black/10"></div></div>
+                    <div class="absolute" style="top: 80%; left: 80%;"><div class="w-24 h-12 border-2 border-dashed border-red-400 rounded-md bg-black/10"></div></div>
+                    <!-- Example Answer -->
+                    <div class="absolute bg-red-500 text-white font-bold px-3 py-1 rounded-md text-sm shadow-md" style="top: 28%; left: 25%">Alex</div>
+                </div>
+            </div>
+        </div>
+      </main>
+
+      <!-- Footer: Audio Player -->
+      <footer class="flex-shrink-0 w-full p-3 pt-0">
+        <div class="bg-white/80 p-3 border-2 border-slate-200 rounded-lg backdrop-blur-sm flex justify-between items-center gap-4">
+            <button class="bg-purple-500 text-white rounded-lg h-8 w-8 flex-shrink-0 flex items-center justify-center text-lg hover:bg-purple-600 transition-transform active:scale-90 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+            </button>
+            <span class="font-mono text-sm text-slate-500">03:24 / 05:18</span>
+            <div class="flex-grow bg-slate-200 rounded-full h-4 relative">
+                <div class="bg-yellow-400 h-full rounded-full" style="width: 65%"></div>
+            </div>
+            <button class="text-slate-500"><svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2s-2 .9-2 2s.9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2s2-.9 2-2s-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2s2-.9 2-2s-.9-2-2-2z"></path></svg></button>
+        </div>
+      </footer>
+    </div>
+    
+    <!-- Floating Buttons -->
+    <button class="absolute top-1/2 -translate-y-1/2 -right-8 bg-red-500 rounded-full h-16 w-16 flex items-center justify-center text-white text-5xl shadow-lg border-4 border-white/80 hover:bg-red-600 hover:scale-110 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L10 18l6-6l-6-6l-1.41 1.41L13.17 12z"></path></svg>
+    </button>
+  </div>
+</div>

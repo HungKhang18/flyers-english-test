@@ -1,0 +1,100 @@
+@let testData = test();
+<div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6 md:p-8 w-full max-w-7xl mx-auto">
+  <!-- Header -->
+  <header class="flex flex-col md:flex-row justify-between md:items-center gap-6 mb-8 pb-6 border-b-2 border-slate-200/80">
+    <div class="flex-1">
+        <h1 class="text-3xl font-black text-slate-800" style="text-shadow: 1px 1px 0 #e0f2fe;">Kết quả chi tiết</h1>
+        <p class="text-sky-700 font-bold text-lg mt-1">{{ testData.title }}</p>
+        <p class="text-slate-500 text-sm mt-1 font-semibold">Hoàn thành lúc: 10:30 24/07/2024</p>
+    </div>
+    <div class="flex items-center gap-6">
+       <!-- Score Card -->
+        <div class="text-center bg-gradient-to-br from-sky-400 to-blue-500 rounded-2xl px-8 py-3 text-white shadow-lg shadow-sky-500/30">
+          <p class="text-sm font-bold opacity-80 tracking-wider">TỔNG ĐIỂM</p>
+          <p class="text-5xl font-black">{{ testData.recentScore }}</p>
+        </div>
+      <div class="flex flex-col items-center gap-3">
+        <button (click)="showRetakeConfirmation.set(true)" class="w-full px-6 py-3 rounded-xl font-extrabold text-white bg-sky-500 hover:bg-sky-600 transition-all shadow-lg shadow-sky-500/40 hover:-translate-y-0.5 flex items-center gap-2 justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6s-2.69 6-6 6s-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8s-3.58-8-8-8z"></path></svg>
+            Thi lại
+        </button>
+        <button (click)="back.emit()" class="w-full px-6 py-3 rounded-xl font-extrabold text-sky-600 bg-white hover:bg-sky-50 border-2 border-sky-200 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2 justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M21 11H6.83l3.58-3.59L9 6l-6 6l6 6l1.41-1.41L6.83 13H21z"></path></svg>
+            Quay lại
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Results Content -->
+  <div class="space-y-8">
+    @for(skill of detailedResults; track skill.name) {
+      <section class="border-t-4 pt-4" [class]="skill.icon === 'listening' ? 'border-blue-500' : 'border-purple-500'">
+        <!-- Skill Header -->
+        <div class="flex justify-between items-center mb-4">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-lg flex items-center justify-center text-white" [class]="skill.icon === 'listening' ? 'bg-blue-500' : 'bg-purple-500'">
+              @if(skill.icon === 'listening') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg>
+              } @else {
+                <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"></path></svg>
+              }
+            </div>
+            <h2 class="text-xl font-bold text-slate-700">{{ skill.name }}</h2>
+          </div>
+          <div class="text-right">
+            <p class="text-xl font-extrabold" [class]="skill.icon === 'listening' ? 'text-blue-600' : 'text-purple-600'">{{ skill.correctQuestions }}/{{ skill.totalQuestions }}</p>
+            <p class="text-xs text-slate-500 font-semibold">Trình độ A2 Cambridge</p>
+          </div>
+        </div>
+        
+        <!-- Parts -->
+        <div class="pl-4 border-l-2 border-slate-200/80 space-y-4">
+          @for(part of skill.parts; track part.id) {
+            <div class="bg-blue-50/50 rounded-lg p-4">
+              <div class="flex justify-between items-center mb-3">
+                <div class="flex items-center gap-3">
+                  <span class="bg-slate-200 text-slate-600 text-xs font-bold h-6 w-6 flex items-center justify-center rounded-full">{{ part.id }}</span>
+                  <h3 class="font-bold text-slate-600">{{ part.name }}</h3>
+                </div>
+                <p class="text-sm font-semibold text-slate-500">{{ part.correctQuestions }}/{{ part.totalQuestions }} ({{ (part.totalQuestions > 0 ? (part.correctQuestions / part.totalQuestions * 100) : 0).toFixed(0) }}%)</p>
+              </div>
+              @if(part.questions.length > 0) {
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                  @for(q of part.questions; track q.id) {
+                    <div class="bg-white border border-slate-200 rounded-lg p-3 text-center transition-all hover:shadow-md hover:border-slate-300 hover:-translate-y-0.5 cursor-default">
+                      <p class="text-sm font-bold text-slate-500 mb-1">{{ q.id }}</p>
+                      <div class="flex justify-center">
+                        <span class="h-2.5 w-2.5 rounded-full" [class]="q.status === 'correct' ? 'bg-green-500' : 'bg-red-500'"></span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </section>
+    }
+  </div>
+
+</div>
+
+<!-- Retake Confirmation Modal -->
+@if (showRetakeConfirmation()) {
+  <div class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 animate-fadeIn">
+    <div class="bg-white rounded-2xl p-6 md:p-8 shadow-xl w-full max-w-md mx-4 text-center transform transition-transform duration-300 animate-scaleIn">
+       <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-sky-100 mb-4">
+        <svg class="h-10 w-10 text-sky-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0011.667 0l3.181-3.183m-4.991-2.691V5.25a3.375 3.375 0 00-3.375-3.375H8.25a3.375 3.375 0 00-3.375 3.375v5.252" />
+        </svg>
+      </div>
+      <h3 class="text-2xl font-black text-slate-800">Xác nhận thi lại</h3>
+      <p class="mt-2 text-slate-600">Bạn có chắc chắn muốn làm lại bài thi này không? Lượt thi mới sẽ được bắt đầu.</p>
+      <div class="mt-8 flex justify-center gap-4">
+        <button (click)="showRetakeConfirmation.set(false)" class="px-6 py-3 rounded-xl font-extrabold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors w-32">Hủy</button>
+        <button (click)="confirmRetake()" class="px-6 py-3 rounded-xl font-extrabold text-white bg-sky-500 hover:bg-sky-600 transition-colors shadow-lg shadow-sky-500/30 w-32">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+}
